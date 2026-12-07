@@ -2,22 +2,19 @@ import streamlit as st
 import requests
 
 """
-# Penguin Guessr
+# Sound Time Machine
 """
 
 st.markdown(
     """
-#### Drag and drop :
+#### Drag and drop your mp3 file to discover its music genre:
 """
 )
 
-island = st.text_input('Island')
-bill_length = st.number_input('Bill length (in mm)')
-bill_depth = st.number_input('Bill depth (in mm)')
-flipper_length = st.number_input('Flipper length (in mm)')
-body_mass = st.number_input('Body mass (in g)')
-sex = st.text_input('Sex')
-
+uploaded_file = st.file_uploader(
+    "Drag and drop an MP3 here",
+    type=["mp3"],
+)
 
 if st.button('Prediction'):
     # print is visible in the server output, not in the page
@@ -26,19 +23,10 @@ if st.button('Prediction'):
 
     url = f"{st.secrets['API_URL']}/predict"
 
-    params = {
-        'island': island,
-        'bill_length_mm': bill_length,
-        'bill_depth_mm': bill_depth,
-        'flipper_length_mm': flipper_length,
-        'body_mass_g': body_mass,
-        'sex': sex
-    }
-
-    response = requests.get(url, params=params).json()
+    response = requests.get(url).json()
     st.json(response)
 
-    st.write('Your penguin is a', response['prediction'],'!')
+    st.write('Your song genre', response)
 
 else:
     st.write('I was not clicked 😞')
