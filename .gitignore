@@ -11,3 +11,10 @@ wheels/
 
 # Secret
 secrets.toml
+
+# Files extension
+*.ipynb
+*.zip
+*.csv
+*.jpg
+*.jpeg
