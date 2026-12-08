@@ -2,12 +2,12 @@ import streamlit as st
 import requests
 
 """
-# Sound Time Machine Test - Genre Guessr
+# Sound Time Machine - Genre Predictor 🎵🎵🎵
 """
 
 st.markdown(
     """
-#### Drag and drop your mp3 file to discover its music genre:
+#### Let's guess your audio file genre:
 """
 )
 
@@ -20,7 +20,7 @@ st.audio(
     mp3_file,
     format="audio/mpeg",
     loop=True,
-    alt="A cat purring contentedly",
+    alt="sample",
 )
 
 if st.button('Prediction'):
