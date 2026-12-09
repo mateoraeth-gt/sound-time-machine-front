@@ -78,9 +78,9 @@ if st.button('Prediction'):
 
     scores = response.json()
     best = max(scores, key=scores.get)   # la clé avec la plus grande probabilité
-    st.success(f"Your song genre: **{best}** ({scores[best]:.0%})")
+    st.success(f"Your song genre: {best} ({scores[best]:.0%})")
 
-# Result per genre
+# Result per genre in a dataframe shape
 
     df = pd.DataFrame(scores.items(), columns=["Genre", "Probability"])
     df = df.sort_values("Probability", ascending=False).reset_index(drop=True)
