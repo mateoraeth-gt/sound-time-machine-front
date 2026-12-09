@@ -20,10 +20,17 @@ if len(mp3_files) > 6:
     st.warning("Please upload 6 files maximum.")
     st.stop()
 
+st.markdown("""
+    ### Audio of the sample:
+""")
 
 st.audio(mp3_files[0])
 
 # Génération du spectrogramme du premier cut
+
+st.markdown("""
+    ### Spectogram of the sample:
+""")
 
 signal, sr = librosa.load(mp3_files[0], sr=None)
 mel_spec = librosa.feature.melspectrogram(y=signal, sr=sr, hop_length=512, fmax=8000)
