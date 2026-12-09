@@ -18,3 +18,7 @@ secrets.toml
 *.csv
 *.jpg
 *.jpeg
+
+# Uploads
+
+*.mp3

@@ -5,5 +5,12 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12.9"
 dependencies = [
+    "librosa>=1.0.1",
+    "matplotlib>=3.11.2",
     "streamlit>=1.68.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "sound-time-machine-front",
 ]
