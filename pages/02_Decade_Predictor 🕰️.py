@@ -6,10 +6,11 @@ import io
 from pathlib import Path
 import math
 import matplotlib.pyplot as plt
+import pandas as pd
 
 
 """
-# Sound Time Machine - Decade Predictor
+# Sound Time Machine - Decade Predictor 🎵🎵🎵
 """
 
 
@@ -64,7 +65,7 @@ fig.colorbar(img, ax=ax, format="%+2.0f dB")
 ax.set_title("Mel spectrogram")
 st.pyplot(fig)
 
-# Bloc de prédiction
+### Bloc de prédiction
 
 if st.button('Prediction'):
     # print is visible in the server output, not in the page
@@ -76,10 +77,23 @@ if st.button('Prediction'):
         files={"mp3": mp3_file}
     )
 
-    scores = response.json()
+# Most close decade
 
-    st.write('Your song genre', scores)
-    st.bar_chart(scores)
+    scores = response.json()
+    best = max(scores, key=scores.get)   # la clé avec la plus grande probabilité
+    st.success(f"Your song decade: **{best}** ({scores[best]:.0%})")
+
+# Result per decade
+
+    df = pd.DataFrame(scores.items(), columns=["Decade", "Probability"])
+    df = df.sort_values("Probability", ascending=False).reset_index(drop=True)
+
+    st.write('Your song decade compatibility :')
+    st.dataframe(df, column_config={
+        "Probability": st.column_config.ProgressColumn(
+            "Probability", format="%1.2f%%", min_value=0, max_value=100)
+        }
+                 )
 
 else:
     st.write('I was not clicked 😞')
