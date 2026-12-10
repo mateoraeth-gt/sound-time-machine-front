@@ -56,14 +56,14 @@ st.markdown("""
     ### Let's predict:
 """)
 
-if st.button("Predict"):
-    samples = [("samples", (sample.name, sample.getvalue())) for sample in mp3_files]
-    response = requests.post(f"{st.secrets['API_URL']}/predict/genre", files=samples)
 
-    if not response.ok:
-        st.error(f"API error {response.status_code}: {response.json()}")
-        st.stop()
+samples = [("samples", (sample.name, sample.getvalue())) for sample in mp3_files]
+response = requests.post(f"{st.secrets['API_URL']}/predict/genre", files=samples)
 
-    scores = response.json()
-    st.success(f"Your song genre: **{max(scores, key=scores.get)}**")
-    st.bar_chart(scores)
+if not response.ok:
+    st.error(f"API error {response.status_code}: {response.json()}")
+    st.stop()
+
+scores = response.json()
+st.success(f"Your song genre: **{max(scores, key=scores.get)}**")
+st.bar_chart(scores)
