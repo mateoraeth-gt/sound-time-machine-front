@@ -1,8 +1,11 @@
-import requests
-import streamlit as st
+import tempfile
+
 import librosa
+import librosa.display
 import matplotlib.pyplot as plt
 import numpy as np
+import requests
+import streamlit as st
 
 st.title("Sound Time Machine 🎵")
 
@@ -20,12 +23,23 @@ if len(mp3_files) > 6:
     st.warning("Please upload 6 files maximum.")
     st.stop()
 
+st.markdown("""
+    ### Audio of the sample:
+""")
 
 st.audio(mp3_files[0])
 
 # Génération du spectrogramme du premier cut
 
-signal, sr = librosa.load(mp3_files[0], sr=None)
+st.markdown("""
+    ### Spectogram of the sample:
+""")
+
+with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:
+    tmp.write(mp3_files[0].getvalue())
+    tmp.flush()
+    signal, sr = librosa.load(tmp.name, sr=None)
+
 mel_spec = librosa.feature.melspectrogram(y=signal, sr=sr, hop_length=512, fmax=8000)
 mel_spec_db = librosa.power_to_db(mel_spec, ref=np.max)
 
@@ -48,5 +62,5 @@ if st.button("Predict"):
         st.stop()
 
     scores = response.json()
-    st.success(f"Your song genre: **{max(scores, key=scores.get)}**")
+    st.success(f"Your song decade: **{max(scores, key=scores.get)}**")
     st.bar_chart(scores)
