@@ -10,7 +10,7 @@ import streamlit as st
 st.title("Sound Time Machine 🎵")
 
 st.markdown("""
-    ### Let's predict the decade !
+    ### Let's predict the genre !
 """)
 
 mp3_files = st.file_uploader(
