@@ -1,24 +1,15 @@
-import streamlit as st
-import requests
-import streamlit as st
-import requests
-import librosa
-import numpy as np
-import io
-from pathlib import Path
-import math
-import matplotlib.pyplot as plt
-import pandas as pd
+import tempfile
 
+import librosa
+import librosa.display
+import matplotlib.pyplot as plt
+import numpy as np
+import requests
+import streamlit as st
 
 st.set_page_config(
     page_title="Genre Predictor",
-    page_icon="🎸🎵",
-    menu_items={
-        'Get Help': 'https://www.extremelycoolapp.com/help',
-        'Report a bug': "https://www.extremelycoolapp.com/bug",
-        'About': "# This is a header. This is an *extremely* cool app!"
-    }
+    page_icon="🎸",
 )
 
 st.title("Welcome to the Sound Time Machine 🎵")
@@ -49,7 +40,11 @@ st.markdown("""
     ### Spectogram of the sample:
 """)
 
-signal, sr = librosa.load(mp3_files[0], sr=None)
+with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:      # ← lecture via un fichier temporaire
+    tmp.write(mp3_files[0].getvalue())
+    tmp.flush()
+    signal, sr = librosa.load(tmp.name, sr=None)
+
 mel_spec = librosa.feature.melspectrogram(y=signal, sr=sr, hop_length=512, fmax=8000)
 mel_spec_db = librosa.power_to_db(mel_spec, ref=np.max)
 
