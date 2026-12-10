@@ -40,7 +40,7 @@ st.markdown("""
     ### Spectogram of the sample:
 """)
 
-with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:      # ← lecture via un fichier temporaire
+with tempfile.NamedTemporaryFile(suffix=".mp3") as tmp:
     tmp.write(mp3_files[0].getvalue())
     tmp.flush()
     signal, sr = librosa.load(tmp.name, sr=None)

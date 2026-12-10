@@ -62,5 +62,5 @@ if st.button("Predict"):
         st.stop()
 
     scores = response.json()
-    st.success(f"Your song decade: **{max(scores, key=scores.get)}**")   # ← "genre" → "decade"
+    st.success(f"Your song decade: **{max(scores, key=scores.get)}**")
     st.bar_chart(scores)
